@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://corentin-bocquet.github.io/Le-Grand-Dou_/sitemap.xml
