@@ -141,7 +141,7 @@
   })();
   (function () {
     var els = $$("[data-reveal]"); if (still || !("IntersectionObserver" in window)) return els.forEach(function (e) { e.classList.add("in"); });
-    var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (!x.isIntersecting) return; io.unobserve(x.target); x.target.classList.add("in"); $$("[data-count]", x.target).forEach(function (el) { var to = +el.dataset.count, t0 = performance.now(); (function f(n) { var k = clamp((n - t0) / 1400, 0, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 4))); if (k < 1) requestAnimationFrame(f); })(t0); }); }); }, { threshold: .08, rootMargin: "0px 0px -6% 0px" });
+    var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (!x.isIntersecting) return; io.unobserve(x.target); x.target.classList.add("in"); }); }, { threshold: .08, rootMargin: "0px 0px -6% 0px" });
     els.forEach(function (e) { io.observe(e); });
   })();
 
@@ -322,7 +322,7 @@
     var W = [[[0], "sun", "Grand soleil", "Clear sky"], [[1, 2], "part", "Éclaircies", "Sunny spells"], [[3], "cloud", "Couvert", "Overcast"], [[45, 48], "fog", "Brouillard", "Fog"], [[51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82], "rain", "Pluie", "Rain"], [[71, 73, 75, 77, 85, 86], "snow", "Neige", "Snow"], [[95, 96, 99], "storm", "Orage", "Thunderstorm"]];
     function wmo(c, night) { var r = W.find(function (x) { return x[0].indexOf(c) > -1; }) || W[2], f = state.lang === "fr"; if (night && r[1] === "sun") return ["moon", f ? "Ciel dégagé" : "Clear sky"]; return [r[1], f ? r[2] : r[3]]; }
     function deg(v) { return Math.round(v).toString().replace("-", "−") + "°"; }
-    function idea(c) { var k = wmo(c)[0], w = state.season === "winter"; return k === "rain" || k === "storm" ? (w ? ["activites/parc-olympique"] : ["adresses/cinema"]) : k === "snow" ? ["activites/raquettes"] : k === "fog" || k === "cloud" ? [w ? "activites/ski-de-fond" : "activites/vtt"] : [w ? "activites/ski" : "activites/randonnee"]; }
+    function idea(c) { var k = wmo(c)[0], w = state.season === "winter"; return k === "rain" || k === "storm" ? (w ? ["activites/parc-olympique"] : ["adresses/cinema"]) : k === "snow" ? [w ? "activites/raquettes" : "adresses/cinema"] : k === "fog" || k === "cloud" ? [w ? "activites/ski-de-fond" : "activites/vtt"] : [w ? "activites/ski" : "activites/randonnee"]; }
     function find(p) { var l = G.explore, n; p.split("/").forEach(function (i) { n = l.find(function (x) { return x.id === i; }); l = n.children || []; }); return n; }
     function clock() { $("#clock").textContent = new Intl.DateTimeFormat(loc(), { timeZone: "Europe/Paris", weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }).format(new Date()); $("#slopesText").textContent = t(state.season === "winter" ? "live.slopes.d" : "live.slopes.ds"); }
     function draw() {
@@ -331,14 +331,15 @@
       if (c.snow_depth > .01) f.push([t("w.snow"), Math.round(c.snow_depth * 100) + " cm"]); f.push([t("w.sun"), D.sunrise[0].slice(11) + " - " + D.sunset[0].slice(11)]);
       box.innerHTML = '<div class="w-now">' + icon(w[0], "w-") + "<strong>" + deg(c.temperature_2m) + "</strong><span>" + esc(w[1]) + '</span><dl class="w-facts">' + f.map(function (x) { return "<div><dt>" + esc(x[0]) + "</dt><dd>" + esc(x[1]) + "</dd></div>"; }).join("") + "</dl></div>" +
         '<ul class="w-days">' + D.time.map(function (d, i) { var x = wmo(D.weather_code[i]), s = D.snowfall_sum[i]; return "<li><b>" + esc(i ? new Intl.DateTimeFormat(loc(), { weekday: "short", timeZone: "UTC" }).format(new Date(d + "T12:00Z")) : state.lang === "fr" ? "auj." : "today") + "</b>" + icon(x[0], "w-") + '<span title="' + esc(x[1]) + '">' + deg(D.temperature_2m_max[i]) + "</span><small>" + deg(D.temperature_2m_min[i]) + "</small><small>" + (s >= 1 ? "+" + Math.round(s) + " cm" : "&nbsp;") + "</small></li>"; }).join("") + "</ul>" +
-        '<div class="w-foot"><button class="link-btn" type="button" data-p="' + p + '">' + icon("dice") + "<span>" + esc(t("w.idea")) + " : " + esc(L(find(p).pill)) + '</span></button><a href="https://open-meteo.com/" target="_blank" rel="noopener">' + esc(t("w.credit")) + "</a></div>";
+        '<div class="w-foot"><button class="link-btn" type="button" data-p="' + p + '">' + icon("compass") + "<span>" + esc(t("w.idea")) + " : " + esc(L(find(p).pill)) + '</span></button><a href="https://open-meteo.com/" target="_blank" rel="noopener">' + esc(t("w.credit")) + "</a></div>";
       chip.innerHTML = icon(w[0], "w-") + "<span><b>" + deg(c.temperature_2m) + " · " + esc(w[1]) + "</b><small>" + (state.lang === "fr" ? "En ce moment à Mottaret" : "Right now in Mottaret") + "</small></span>";
     }
     box.addEventListener("click", function (e) { var b = e.target.closest("[data-p]"); if (b) X.open(b.dataset.p); });
+    var old = null, again = 0;
     function load() {
-      try { var k = JSON.parse(store("gd-meteo")); if (k && Date.now() - k.at < 12e5) { data = k.d; return draw(); } } catch (e) {}
+      try { var k = JSON.parse(store("gd-meteo")); if (k && Date.now() - k.at < 12e5) { data = k.d; return draw(); } if (k && Date.now() - k.at < 216e5) old = k.d; } catch (e) {}
       var ctl = "AbortController" in window ? new AbortController() : null, to = setTimeout(function () { if (ctl) ctl.abort(); }, 9000);
-      fetch("https://api.open-meteo.com/v1/forecast?latitude=45.375&longitude=6.581&elevation=1750&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,is_day,snow_depth&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,sunrise,sunset&timezone=Europe%2FParis&forecast_days=5", ctl ? { signal: ctl.signal } : {}).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { if (!d.current || !d.daily) throw 0; data = d; store("gd-meteo", JSON.stringify({ at: Date.now(), d: d })); }).catch(function () { failed = true; }).then(function () { clearTimeout(to); draw(); });
+      fetch("https://api.open-meteo.com/v1/forecast?latitude=45.375&longitude=6.581&elevation=1750&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,is_day,snow_depth&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,sunrise,sunset&timezone=Europe%2FParis&forecast_days=5", ctl ? { signal: ctl.signal } : {}).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { if (!d.current || !d.daily) throw 0; data = d; store("gd-meteo", JSON.stringify({ at: Date.now(), d: d })); }).catch(function () { if (again++ < 2) { setTimeout(load, again * 5000); if (old) data = old; return; } failed = true; data = data || old; }).then(function () { clearTimeout(to); draw(); });
     }
     onLang.push(draw); onSeason.push(draw); setInterval(clock, 20000); load();
   })();
@@ -348,13 +349,17 @@
      ============================================================ */
   (function () {
     var c = $("#videoCard"), base = "https://www.youtube-nocookie.com/embed/" + G.youtube;
-    if (!still) seen(c, function () { var f = document.createElement("iframe"); f.src = base + "?autoplay=1&mute=1&loop=1&playlist=" + G.youtube + "&controls=0&playsinline=1&rel=0&disablekb=1"; f.allow = "autoplay; encrypted-media"; f.title = "Méribel"; f.tabIndex = -1; f.setAttribute("aria-hidden", "true"); f.referrerPolicy = "strict-origin-when-cross-origin"; f.onload = function () { setTimeout(function () { f.classList.add("on"); }, 1500); }; c.insertBefore(f, $("#playBtn")); }, "0px");
+    if (!still) seen(c, function () { var f = document.createElement("iframe"); f.src = base + "?autoplay=1&mute=1&loop=1&playlist=" + G.youtube + "&controls=0&playsinline=1&rel=0&disablekb=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin); f.allow = "autoplay; encrypted-media"; f.title = "Méribel"; f.tabIndex = -1; f.setAttribute("aria-hidden", "true"); f.referrerPolicy = "strict-origin-when-cross-origin"; 
+      /* la video n'apparait que lorsqu'elle joue vraiment, une fois les titres YouTube effaces */
+      var tries = 0, ping; f.onload = function () { ping = setInterval(function () { if (tries++ > 20 || f.classList.contains("on")) return clearInterval(ping); f.contentWindow.postMessage('{"event":"listening","id":1}', "*"); }, 500); };
+      addEventListener("message", function (e) { if (e.source !== f.contentWindow) return; var d; try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (x) { return; } var st = d && d.info && typeof d.info === "object" ? d.info.playerState : d && d.event === "onStateChange" ? d.info : null; if (st === 1 && !f.dataset.p) { f.dataset.p = 1; setTimeout(function () { f.classList.add("on"); }, 3200); } });
+      c.insertBefore(f, $("#playBtn")); }, "0px");
     c.addEventListener("click", function () { $("#videoSlot").innerHTML = '<iframe src="' + base + '?autoplay=1&playsinline=1&rel=0" title="Méribel, cœur des 3 Vallées" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'; openModal($("#videoModal")); });
   })();
   (function () {
     var tr = $("#reels"), covers = ["act-hors-piste", "chalets-neige", "pl-esf", "sapins-neige", "act-snowboard", "lac-tueda-ete-2", "act-ski-rando"], auto = null, user = false;
     tr.innerHTML = G.reels.map(function (id, i) { return '<div class="reel" data-id="' + id + '"><button type="button"><img src="' + img(covers[i % covers.length]) + '" alt="" loading="lazy"><span class="bubble glass">' + icon("play") + '</span><span class="who">Instagram · ' + (i + 1) + " / " + G.reels.length + "</span></button></div>"; }).join("");
-    tr.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; stop(); var r = b.parentNode, f = document.createElement("iframe"); f.src = "https://www.instagram.com/reel/" + r.dataset.id + "/embed/"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.title = "Instagram"; f.setAttribute("scrolling", "no"); b.replaceWith(f); });
+    tr.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; stop(); var r = b.parentNode, f = document.createElement("iframe"); f.src = "https://www.instagram.com/reel/" + r.dataset.id + "/embed/"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.title = "Instagram"; f.setAttribute("scrolling", "no"); var a = document.createElement("a"); a.href = "https://www.instagram.com/reel/" + r.dataset.id + "/"; a.target = "_blank"; a.rel = "noopener"; a.innerHTML = icon("ext") + "<span>" + esc(t("reels.open")) + "</span>"; b.replaceWith(f, a); });
     function by(d) { tr.scrollBy({ left: d * ($(".reel", tr).offsetWidth + 16), behavior: still ? "auto" : "smooth" }); }
     function stop() { user = true; clearInterval(auto); auto = null; }
     $("#reelPrev").addEventListener("click", function () { stop(); by(-1); }); $("#reelNext").addEventListener("click", function () { stop(); by(1); });
@@ -381,7 +386,7 @@
     a.value = store("gd-in") || ""; z.value = store("gd-out") || "";
     function draw() {
       var p = paris(), now = utc(p.y + "-" + p.m + "-" + p.d), i = a.value && utc(a.value), o = z.value && utc(z.value), fr = state.lang === "fr", n = i ? Math.round((i - now) / DAY) : 0, h = ""; z.min = i ? iso(i + DAY) : "";
-      if (i) { if (n > 1) h = "<b>" + n + "</b> " + (fr ? "jours avant de retrouver les sommets" : "days until you see the summits"); else if (n === 1) h = fr ? "C'est <b>demain</b> !" : "It's <b>tomorrow</b>!"; else if (n === 0) h = fr ? "C'est <b>aujourd'hui</b>, bonne route !" : "It's <b>today</b>, safe travels!"; else if (o && o >= now) { var l = Math.round((o - now) / DAY); h = l ? (fr ? "Encore <b>" + l + "</b> " + (l > 1 ? "nuits" : "nuit") + " à profiter" : "<b>" + l + "</b> " + (l > 1 ? "nights" : "night") + " left to enjoy") : fr ? "Dernier jour : bon retour !" : "Last day: safe journey home!"; } else h = fr ? "À bientôt pour un prochain séjour" : "See you for another stay"; }
+      if (i) { if (n > 1) h = "<b>" + n + "</b> " + (fr ? "jours avant votre arrivée" : "days until you arrive"); else if (n === 1) h = fr ? "C'est <b>demain</b> !" : "It's <b>tomorrow</b>!"; else if (n === 0) h = fr ? "C'est <b>aujourd'hui</b>, bonne route !" : "It's <b>today</b>, safe travels!"; else if (o && o >= now) { var l = Math.round((o - now) / DAY); h = l ? (fr ? "Encore <b>" + l + "</b> " + (l > 1 ? "nuits" : "nuit") + " à profiter" : "<b>" + l + "</b> " + (l > 1 ? "nights" : "night") + " left to enjoy") : fr ? "Dernier jour : bon retour !" : "Last day: safe journey home!"; } else h = fr ? "À bientôt pour un prochain séjour" : "See you for another stay"; }
       out.innerHTML = h; ics.hidden = !(i && o && o > i);
     }
     a.addEventListener("change", function () { if (a.value && (!z.value || utc(z.value) <= utc(a.value))) { z.value = iso(utc(a.value) + 7 * DAY); store("gd-out", z.value); } store("gd-in", a.value || null); draw(); }); z.addEventListener("change", function () { store("gd-out", z.value || null); draw(); });
@@ -432,6 +437,9 @@
     seen(box, function () { var c = document.createElement("link"); c.rel = "stylesheet"; c.href = "assets/vendor/leaflet.css"; document.head.insertBefore(c, $('link[href$="style.css"]')); var s = document.createElement("script"); s.src = "assets/vendor/leaflet.js"; c.onload = function () { s.onload = init; document.body.appendChild(s); }; }, "600px");
     onLang.push(pills);
   })();
+
+  /* ---------- Poteau de randonnee ---------- */
+  $(".post").addEventListener("click", function (e) { var b = e.target.closest("[data-open]"); if (b) X.open(b.dataset.open === "lac" ? (state.season === "winter" ? "activites/ski-de-fond" : "activites/randonnee") : b.dataset.open); });
 
   /* ---------- Demarrage ---------- */
   applySeason(state.season); applyLang(); X.start();

@@ -51,7 +51,7 @@ d.setAttribute("data-season",s);d.lang=l;d.classList.add("js")})();
 <g id="i-from"><path d="M4 12h11M11 7l5 5-5 5M20 4v16"/></g>
 <g id="i-app"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></g>
 <g id="i-share"><path d="M12 15V4M8 7.5 12 3.5l4 4M6 11.5H5v8.5h14v-8.5h-1"/></g>
-<g id="i-dice"><path d="m12 3 1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></g>
+<g id="i-dice"><rect x="4" y="4" width="16" height="16" rx="4"/><path stroke-width="2.6" d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/></g>
 <g id="i-copy"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></g>
 <g id="i-cal"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g>
 <g id="i-compass"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></g>
@@ -128,16 +128,21 @@ d.setAttribute("data-season",s);d.lang=l;d.classList.add("js")})();
 
 <section class="section" id="sejour">
   <div class="wrap">
-    <div class="about" data-reveal>
-      <h2 class="statement"><span data-i18n="about.a">Un deux-pièces rénové au cœur de </span><em data-i18n="about.b">Méribel-Mottaret</em><span data-i18n="about.c">, à 100 mètres des pistes et du </span><em data-i18n="about.d">front de neige</em><span data-i18n="about.e">.</span></h2>
-      <p class="lead" data-i18n="about.p">30 m² élégants pour 5 voyageurs, dans une résidence calme avec ascenseur. Le lac de Tuéda est à 1,5 km et la navette gratuite pour Méribel Centre part au pied de l'immeuble.</p>
+    <div class="about">
+      <div class="about-copy" data-reveal>
+        <h2 class="statement"><span data-i18n="about.a">Un deux-pièces rénové au cœur de </span><em data-i18n="about.b">Méribel-Mottaret</em><span data-i18n="about.c">, à 100 mètres des pistes et du </span><em data-i18n="about.d">front de neige</em><span data-i18n="about.e">.</span></h2>
+        <p class="lead" data-i18n="about.p">30 m² élégants pour 5 voyageurs, dans une résidence calme avec ascenseur. Le lac de Tuéda est à 1,5 km et la navette gratuite pour Méribel Centre part au pied de l'immeuble.</p>
+      </div>
+      <ul class="post" data-reveal>
+        <li class="plate-top"><b>Le Grand Dou</b><span>1750 m</span></li>
+        <li class="r"><button type="button" data-open="domaine"><b data-i18n="sign.slopes">Pistes, front de neige</b><span>100 m</span></button></li>
+        <li class="l"><button type="button" data-open="lac"><b data-i18n="sign.lake">Lac de Tuéda</b><span>1,5 km</span></button></li>
+        <li class="r"><button type="button" data-open="navettes"><b>Méribel Centre</b><span data-i18n="sign.shuttle">8 min en navette</span></button></li>
+        <li class="l"><button type="button" data-open="domaine"><b>Courchevel</b><span data-i18n="ridge.one">1 remontée</span></button></li>
+        <li class="r"><button type="button" data-open="domaine"><b>Les Menuires</b><span data-i18n="ridge.one">1 remontée</span></button></li>
+        <li class="l"><button type="button" data-open="domaine"><b>Val Thorens</b><span data-i18n="ridge.two">2 remontées</span></button></li>
+      </ul>
     </div>
-    <dl class="stats" data-reveal>
-      <div><dd data-count="1750">1750</dd><dt data-i18n="stat.alt">mètres d'altitude</dt></div>
-      <div><dd data-count="600">600</dd><dt data-i18n="stat.km">km de pistes</dt></div>
-      <div><dd data-count="100">100</dd><dt data-i18n="stat.dist">mètres des pistes</dt></div>
-      <div><dd data-count="5">5</dd><dt data-i18n="stat.guests">voyageurs</dt></div>
-    </dl>
     <div class="tour" data-reveal>
       <div class="tour-photo">
         <button type="button" id="tourPhoto"><img id="tourImg" src="assets/img/sejour-1.webp" alt="Le séjour" width="1448" height="1086" loading="lazy"><span class="chip glass"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-photo"/></svg><span id="tourCount"></span></span></button>
@@ -149,25 +154,13 @@ d.setAttribute("data-season",s);d.lang=l;d.classList.add("js")})();
         <div class="tour-text" aria-live="polite"><h4 id="tourName"></h4><p id="tourText"></p></div>
       </div>
     </div>
-    <figure class="ridge" data-reveal>
-      <figcaption class="h-sub" data-i18n="ridge.title">Trois vallées, à une ou deux remontées</figcaption>
-      <div class="ridge-draw"><svg viewBox="0 0 1200 250" preserveAspectRatio="none" aria-hidden="true">
-        <path class="far" d="M0 200 90 120l60 40 110-120 90 90 70-50 120 110 90-80 80 50 110-100 100 90 80-60 110 90 90-100V250H0Z"/>
-        <path class="near" d="M0 230 120 170l90 40 110-90 130 80 140-60 110 70 120-90 120 80 110-60 150 90V250H0Z"/>
-        <path class="cable" vector-effect="non-scaling-stroke" d="M170 110Q335 200 500 150Q660 185 820 110Q935 140 1050 60"/></svg>
-        <span class="peak" style="--x:14.17%;--y:44%"><b>Courchevel</b><small data-i18n="ridge.one">1 remontée</small><i></i></span>
-        <span class="peak home" style="--x:41.67%;--y:60%"><b>Le Grand Dou</b><small data-i18n="ridge.home">Vous êtes ici</small><i></i></span>
-        <span class="peak" style="--x:68.33%;--y:44%"><b>Les Menuires</b><small data-i18n="ridge.one">1 remontée</small><i></i></span>
-        <span class="peak" style="--x:87.5%;--y:24%"><b>Val Thorens</b><small data-i18n="ridge.two">2 remontées</small><i></i></span>
-      </div>
-    </figure>
   </div>
 </section>
 
 <section class="section explore" id="explorer">
   <div class="wrap center" data-reveal>
-    <h2 class="h-section" data-i18n="explore.title">Tout votre séjour, en un geste</h2>
-    <p class="lead" data-i18n="explore.sub">Choisissez un thème ou faites glisser les cartes, puis touchez celle du centre pour entrer.</p>
+    <h2 class="h-section" data-i18n="explore.title">Que cherchez-vous ?</h2>
+    <p class="lead" data-i18n="explore.sub">Faites glisser les cartes ou choisissez un thème. Touchez la carte du centre pour entrer.</p>
   </div>
   <div class="crumbs" id="crumbs"></div>
   <div class="pills" id="pills"></div>
@@ -182,11 +175,11 @@ d.setAttribute("data-season",s);d.lang=l;d.classList.add("js")})();
 
 <section class="section" id="saisons">
   <div class="wrap">
-    <div class="head" data-reveal><h2 class="h-section" data-i18n="duo.title">Un lieu, deux mondes</h2><p class="lead" data-i18n="duo.sub">Faites glisser pour passer de la neige aux fleurs. Les deux photos sont prises du même endroit.</p></div>
+    <div class="head" data-reveal><h2 class="h-section" data-i18n="duo.title">Le Grand Dou en janvier, puis en août</h2><p class="lead" data-i18n="duo.sub">Deux photos prises du même endroit, à sept mois d'écart.</p></div>
     <div class="duo" id="duo" data-reveal>
       <img src="assets/img/duo-ete.webp" srcset="assets/img/duo-ete-sm.webp 800w, assets/img/duo-ete.webp 1800w" sizes="(max-width:1240px) 100vw, 1160px" alt="La résidence en été" width="1800" height="836" loading="lazy">
       <img class="top" src="assets/img/duo-hiver.webp" srcset="assets/img/duo-hiver-sm.webp 800w, assets/img/duo-hiver.webp 1800w" sizes="(max-width:1240px) 100vw, 1160px" alt="La résidence en hiver" width="1800" height="836" loading="lazy">
-      <span class="chip glass l" data-i18n="season.winter">Hiver</span><span class="chip glass r" data-i18n="season.summer">Été</span>
+      <span class="chip glass l" data-i18n="duo.w">3 janvier</span><span class="chip glass r" data-i18n="duo.s">8 août</span>
       <span class="handle" aria-hidden="true"><i class="bubble glass"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-left"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></i></span>
       <input type="range" min="0" max="100" value="50" step="1" data-i18n-aria="duo.aria" aria-label="Comparer l'hiver et l'été">
     </div>
@@ -232,7 +225,7 @@ d.setAttribute("data-season",s);d.lang=l;d.classList.add("js")})();
         <div class="trip-links" id="tripLinks"></div>
       </form>
       <div class="panel count" id="count" data-reveal>
-        <h3 class="h-sub" data-i18n="count.title">Le compte à rebours</h3><p data-i18n="count.sub">Indiquez vos dates : elles restent sur votre appareil.</p>
+        <h3 class="h-sub" data-i18n="count.title">Votre forfait séjour</h3><p data-i18n="count.sub">Indiquez vos dates : elles restent sur votre appareil.</p>
         <div class="dates"><label><span data-i18n="count.in">Arrivée</span><input type="date" id="dIn"></label><label><span data-i18n="count.out">Départ</span><input type="date" id="dOut"></label></div>
         <p class="days" id="days" aria-live="polite"></p>
         <button class="link-btn" type="button" id="ics" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg><span data-i18n="count.ics">Ajouter à mon agenda</span></button>
@@ -241,11 +234,11 @@ d.setAttribute("data-season",s);d.lang=l;d.classList.add("js")})();
         <div class="pack-head"><div><h3 class="h-sub" data-i18n="pack.title">La valise</h3><p data-i18n="pack.sub">Inutile d'emporter draps, serviettes ou shampoing : tout est fourni.</p></div><span class="ring" id="packRing"><b></b></span></div>
         <ul id="pack"></ul><button class="text-btn" type="button" id="packReset" data-i18n="pack.reset">Tout décocher</button>
       </div>
-      <div class="panel menu" data-reveal>
-        <h3 class="h-sub" data-i18n="menu.title">Soirée montagne</h3><p data-i18n="menu.sub">Les appareils sont dans la cuisine. Voici les quantités.</p>
+      <div class="panel menu" data-reveal><div class="menu-card">
+        <h3 class="h-sub" data-i18n="menu.title">Ce soir, raclette ?</h3><p data-i18n="menu.sub">Les appareils sont dans la cuisine. Voici les quantités.</p>
         <div class="menu-ctl"><div class="pills left" id="menuPills"></div>
           <div class="stepper"><button class="bubble on-light sm" type="button" id="less" data-i18n-aria="menu.less" aria-label="Un convive de moins"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-minus"/></svg></button><output id="people">4</output><span data-i18n="menu.people">convives</span><button class="bubble on-light sm" type="button" id="more" data-i18n-aria="menu.more" aria-label="Un convive de plus"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div>
-        <dl id="menuList"></dl><p class="hint" data-i18n="menu.where">À acheter chez Farto ou Sherpa, à 100 m.</p>
+        <dl id="menuList"></dl><p class="hint" data-i18n="menu.where">À acheter chez Farto ou Sherpa, à 100 m.</p></div>
       </div>
     </div>
   </div>
@@ -253,7 +246,7 @@ d.setAttribute("data-season",s);d.lang=l;d.classList.add("js")})();
 
 <section class="section" id="infos">
   <div class="wrap">
-    <div class="head" data-reveal><h2 class="h-section" data-i18n="info.title">Tout à deux pas</h2></div>
+    <div class="head" data-reveal><h2 class="h-section" data-i18n="info.title">Nos adresses à Mottaret</h2></div>
     <div class="pills left" id="cats" data-reveal></div>
     <div class="info-grid" data-reveal>
       <div class="map" id="map"></div>

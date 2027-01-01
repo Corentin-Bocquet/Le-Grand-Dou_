@@ -1,5 +1,5 @@
 /* Consultation hors ligne : pages et code en reseau d'abord, images en cache d'abord */
-var V = "gd-2", CORE = ["./", "index.html", "assets/css/style.css", "assets/js/data.js", "assets/js/app.js", "assets/vendor/leaflet.js", "assets/vendor/leaflet.css", "assets/fonts/urbanist-latin.woff2", "assets/fonts/manrope-latin.woff2", "manifest.webmanifest"];
+var V = "gd-3", CORE = ["./", "index.html", "assets/css/style.css", "assets/js/data.js", "assets/js/app.js", "assets/vendor/leaflet.js", "assets/vendor/leaflet.css", "assets/fonts/urbanist-latin.woff2", "assets/fonts/manrope-latin.woff2", "manifest.webmanifest"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(V).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener("activate", function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (n) { return n !== V; }).map(function (n) { return caches.delete(n); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener("fetch", function (e) {
